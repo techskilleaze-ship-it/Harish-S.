@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harish S, HR Executive</title>
+<meta name="claude:search" content="Animated portfolio website for Harish S, an HR Executive in recruitment, onboarding and statutory compliance. Shows experience, certifications, skills and contact details in a navy and teal theme with motion effects. Also called an HR professional portfolio or CV website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: navy ink and teal for HR trust and people focus; coral and gold as warm accents.
+   Display face Playfair Display (with italic accents), body Outfit. Single light theme with a navy hero band. */
+:root{
+  --ink:#0d1b3e; --navy:#16295a; --teal:#0fb5a6; --teal-d:#0a8c80;
+  --coral:#ff6f59; --gold:#f5b942; --bg:#f5f8fc; --card:#ffffff;
+  --text:#1b2540; --muted:#5b6785; --line:#dfe6f2;
+  --display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --body:"Outfit", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* progress bar and cursor glow */
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,var(--teal),var(--gold),var(--coral));transform-origin:0 50%;transform:scaleX(0);z-index:60}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(15,181,166,.18),transparent 60%);transform:translate(-50%,-50%);z-index:0;mix-blend-mode:multiply}
+@media (hover:none){#glow{display:none}}
+
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;padding:8px;border-radius:999px;background:rgba(13,27,62,.85);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(13,27,62,.25);max-width:calc(100% - 24px);overflow-x:auto}
+nav a{color:#c9d4ee;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s}
+nav a:hover,nav a.active{background:var(--teal);color:#fff}
+
+section{position:relative;padding:110px 24px;z-index:1}
+.wrap{max-width:1140px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin-bottom:14px}
+.h2{font-size:clamp(32px,4.5vw,52px);color:var(--ink);margin-bottom:18px}
+.lead{color:var(--muted);max-width:640px;font-size:17px}
+
+/* reveal: visible by default, animated only once JS is running */
+html.js .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+
+/* hero */
+#hero{min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,#1d3a7a 0%,transparent 60%),linear-gradient(160deg,var(--ink),#0b1734 70%);color:#fff;display:flex;align-items:center;padding-top:120px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);font-weight:800;letter-spacing:-.02em}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(60%);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .acc{background:linear-gradient(90deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-weight:700}
+.h2 em{font-style:italic;color:var(--teal-d);font-weight:600}
+@keyframes rise{to{opacity:1;transform:none}}
+.role{font-family:var(--display);font-size:clamp(20px,2.5vw,28px);color:#9ef0e6;margin:18px 0 22px;min-height:1.4em}
+.role::after{content:"|";margin-left:4px;color:var(--gold);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.sub{color:#c3cde6;max-width:560px;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;font-family:var(--body)}
+.btn.primary{background:var(--coral);color:#fff;box-shadow:0 12px 30px rgba(255,111,89,.35)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary:hover{box-shadow:0 18px 40px rgba(255,111,89,.5)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+.portrait{position:relative;justify-self:center;width:min(380px,85vw);aspect-ratio:1;transform-style:preserve-3d;transition:transform .2s ease-out}
+.portrait .frame{position:absolute;inset:0;border-radius:32px;background:linear-gradient(140deg,var(--teal),var(--gold) 55%,var(--coral));animation:spin 14s linear infinite;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;border-radius:26px;background:#2a3f8f}
+.badge{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;font-weight:700;font-size:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:float 5s ease-in-out infinite}
+.badge small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.badge.b1{left:-30px;bottom:30px}
+.badge.b2{right:-24px;top:26px;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:#9fb0d6;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.scroll-hint::after{content:"";display:block;width:2px;height:34px;margin:10px auto 0;background:linear-gradient(var(--teal),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marquee{background:var(--teal);color:var(--ink);padding:18px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2;transform:rotate(-1.2deg);margin:0 -20px}
+.marquee div{display:inline-block;animation:slide 28s linear infinite;font-family:var(--display);font-weight:700;font-size:22px}
+.marquee span{margin:0 26px}
+.marquee span::after{content:"\2022";margin-left:52px;color:var(--navy)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:70px}
+.stat{background:var(--card);border-radius:22px;padding:30px 24px;box-shadow:0 14px 40px rgba(13,27,62,.08);border-top:4px solid var(--teal);transition:transform .35s}
+.stat:nth-child(2){border-color:var(--gold)}
+.stat:nth-child(3){border-color:var(--coral)}
+.stat:nth-child(4){border-color:var(--navy)}
+.stat:hover{transform:translateY(-8px)}
+.stat b{font-family:var(--display);font-size:52px;color:var(--ink);display:block;line-height:1}
+.stat span{color:var(--muted);font-size:14px;font-weight:600}
+
+/* about */
+#about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pills span{background:var(--bg);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--navy);transition:all .3s}
+.pills span:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-3px)}
+.facts{display:grid;gap:14px}
+.fact{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:18px;background:var(--bg);transition:transform .3s,background .3s}
+.fact:hover{transform:translateX(8px);background:#e8fbf8}
+.fact i{flex:0 0 46px;height:46px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:var(--display)}
+.fact:nth-child(2) i{background:var(--teal)}
+.fact:nth-child(3) i{background:var(--coral)}
+.fact:nth-child(4) i{background:var(--gold);color:var(--ink)}
+.fact strong{display:block;color:var(--ink)}
+.fact span{color:var(--muted);font-size:14px}
+
+/* experience timeline */
+#experience{background:var(--bg)}
+.timeline{position:relative;margin-top:60px;padding-left:40px}
+.timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:3px;background:var(--line);border-radius:3px}
+.timeline .fill{position:absolute;left:10px;top:0;width:3px;height:100%;background:linear-gradient(var(--teal),var(--coral));transform-origin:top;transform:scaleY(0);border-radius:3px}
+.job{position:relative;background:var(--card);border-radius:22px;padding:28px 30px;margin-bottom:26px;box-shadow:0 12px 34px rgba(13,27,62,.07);transition:transform .35s,box-shadow .35s}
+.job:hover{transform:translateX(10px);box-shadow:0 20px 44px rgba(13,27,62,.14)}
+.job::before{content:"";position:absolute;left:-37px;top:34px;width:18px;height:18px;border-radius:50%;background:var(--card);border:4px solid var(--teal);box-shadow:0 0 0 6px var(--bg)}
+.job.now::before{background:var(--coral);border-color:var(--coral);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 6px var(--bg),0 0 0 6px rgba(255,111,89,.5)}100%{box-shadow:0 0 0 6px var(--bg),0 0 0 18px rgba(255,111,89,0)}}
+.job-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline}
+.job h3{font-size:24px;color:var(--ink)}
+.job .co{color:var(--teal-d);font-weight:700;margin-top:2px}
+.job .when{font-size:13px;font-weight:700;color:var(--muted);background:var(--bg);padding:6px 12px;border-radius:999px}
+.job ul{margin:14px 0 0 18px;color:var(--muted)}
+.job li{margin-bottom:6px}
+.earlier{margin-top:10px;padding:22px 26px;border-radius:18px;border:2px dashed #b9c6e0;color:var(--muted);font-size:15px}
+.earlier b{color:var(--ink)}
+
+/* skills */
+#skills{background:#fff}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.skill{background:var(--bg);border-radius:22px;padding:28px;position:relative;overflow:hidden;transition:transform .35s}
+.skill:hover{transform:translateY(-6px)}
+.skill h3{font-size:21px;color:var(--ink);margin-bottom:14px}
+.bar{margin-bottom:14px}
+.bar label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.bar .track{height:9px;border-radius:9px;background:#dbe4f3;overflow:hidden}
+.bar .fillb{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.skill:nth-child(2) .fillb{background:linear-gradient(90deg,var(--navy),var(--teal))}
+.skill:nth-child(3) .fillb{background:linear-gradient(90deg,var(--coral),var(--gold))}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* certifications */
+#certs{background:var(--ink);color:#fff}
+#certs .h2{color:#fff}
+#certs .lead{color:#b8c4e2}
+#certs .eyebrow{color:var(--gold)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:56px;perspective:1000px}
+.cert{position:relative;border-radius:22px;padding:26px;background:linear-gradient(160deg,#1a2e62,#0f1d44);border:1px solid rgba(255,255,255,.1);transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s;will-change:transform}
+.cert:hover{box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.cert .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;margin-bottom:18px;transform:translateZ(30px);background:var(--teal);color:var(--ink);font-weight:800;font-family:var(--display)}
+.cert:nth-child(3n+2) .ico{background:var(--gold)}
+.cert:nth-child(3n) .ico{background:var(--coral);color:#fff}
+.cert h3{font-size:19px;margin-bottom:8px;transform:translateZ(20px)}
+.cert p{color:#b8c4e2;font-size:14px}
+.cert .meta{margin-top:16px;font-size:12px;color:#8fa0c8;letter-spacing:.04em;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cert .meta b{color:var(--teal);font-weight:700}
+.cert-note{margin-top:30px;color:#8fa0c8;font-size:13px}
+
+/* education and languages */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.box{background:var(--card);border-radius:22px;padding:30px;box-shadow:0 12px 34px rgba(13,27,62,.07)}
+.box h3{color:var(--ink);font-size:22px;margin-bottom:14px}
+.box .item{padding:14px 0;border-bottom:1px solid var(--line)}
+.box .item:last-child{border:0}
+.box .item strong{color:var(--ink);display:block}
+.box .item span{color:var(--muted);font-size:14px}
+.lang{display:flex;flex-wrap:wrap;gap:10px}
+.lang span{padding:10px 16px;border-radius:14px;background:var(--bg);font-weight:600;color:var(--navy);font-size:14px}
+.lang span b{color:var(--teal-d)}
+.vol{margin-top:14px;color:var(--muted);font-size:15px}
+
+/* contact */
+#contact{background:linear-gradient(135deg,var(--teal) 0%,#0a8c80 55%,var(--navy) 100%);color:#fff;overflow:hidden}
+#contact .h2{color:#fff}
+#contact .eyebrow{color:var(--ink)}
+#contact .lead{color:#e2fbf7}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start}
+.links{display:grid;gap:14px;margin-top:30px}
+.links a{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.12);text-decoration:none;font-weight:600;transition:transform .3s,background .3s}
+.links a:hover{transform:translateX(8px);background:rgba(255,255,255,.22)}
+.links a i{font-style:normal;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--teal-d);display:grid;place-items:center;font-weight:800;font-family:var(--display);flex:0 0 40px}
+.links small{display:block;font-weight:500;opacity:.8;font-size:12px}
+form{background:#fff;color:var(--text);border-radius:26px;padding:34px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+form h3{font-family:var(--display);font-size:26px;color:var(--ink);margin-bottom:18px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px}
+input,textarea{width:100%;font:inherit;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);margin-bottom:16px;color:var(--text);transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,181,166,.2);background:#fff}
+textarea{min-height:120px;resize:vertical}
+.out{width:100%;min-height:110px;font-size:13px;color:var(--muted);display:none;margin:4px 0 12px}
+.out.show{display:block}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.light{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.copied{color:var(--teal-d);font-weight:700;font-size:14px;margin-top:10px;min-height:1.2em}
+
+footer{background:#0a1430;color:#8fa0c8;text-align:center;padding:30px 20px;font-size:14px}
+footer b{color:#fff}
+
+@media (max-width:920px){
+  .hero-grid,.about-grid,.contact-grid,.two{grid-template-columns:1fr}
+  .portrait{order:-1}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .skill-grid{grid-template-columns:1fr}
+  .badge.b1{left:0}.badge.b2{right:0}
+}
+@media (max-width:560px){
+  section{padding:84px 18px}
+  .timeline{padding-left:30px}
+  .job::before{left:-27px}
+  .timeline::before,.timeline .fill{left:8px}
+  nav a{padding:7px 10px;font-size:13px}
+  form{padding:24px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="glow"></div>
+
+<nav id="nav">
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#certs">Certificates</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header id="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid" style="width:100%">
+    <div>
+      <p class="eyebrow" style="color:var(--gold)">Welcome to my portfolio</p>
+      <h1 id="name">
+        <span class="w">Harish</span> <span class="w acc">S.</span>
+      </h1>
+      <div class="role" id="role"></div>
+      <p class="sub">Eight years of HR work across media, investment advisory, automotive components and healthcare. I manage hiring from the first brief to the final joining date, and I keep statutory compliance accurate and on time.</p>
+      <div class="btns">
+        <a class="btn primary" href="#contact">Let's talk</a>
+        <a class="btn ghost" href="#experience">View experience</a>
+      </div>
+    </div>
+    <div class="portrait" id="portrait">
+      <div class="frame"></div>
+      <img src="assets/harish.jpg" alt="Portrait of Harish S in a dark suit and blue tie">
+      <div class="badge b1">8+ yrs<small>HR experience</small></div>
+      <div class="badge b2">7 certificates<small>AI and people practice</small></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div>
+    <span>End-to-End Recruitment</span><span>Statutory Compliance</span><span>Onboarding and Offboarding</span><span>Employee Relations</span><span>POSH Awareness</span><span>HR MIS Reporting</span><span>Offer Negotiation</span><span>Labour Law</span>
+    <span>End-to-End Recruitment</span><span>Statutory Compliance</span><span>Onboarding and Offboarding</span><span>Employee Relations</span><span>POSH Awareness</span><span>HR MIS Reporting</span><span>Offer Negotiation</span><span>Labour Law</span>
+  </div>
+</div>
+
+<section id="about-stats" style="padding-top:70px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><b data-count="8" data-suffix="+">8</b><span>Years of HR and admin experience (8+)</span></div>
+      <div class="stat reveal"><b data-count="4">4</b><span>HR roles across four companies</span></div>
+      <div class="stat reveal"><b data-count="7">7</b><span>Certificates earned in the last year</span></div>
+      <div class="stat reveal"><b data-count="2">2</b><span>Train the Trainer credentials (POSH and POCSO)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="eyebrow">About me</p>
+      <h2 class="h2">People first, <em>compliance always.</em></h2>
+      <p class="lead">I handle the full employee lifecycle: sourcing and screening, interview coordination, offers and salary negotiation, onboarding, payroll inputs and exit formalities. My background also covers Indian statutory compliance (EPF and ESI filings, statutory registers and internal HR audits), which keeps every hire on the right side of the law.</p>
+      <p class="lead" style="margin-top:16px">Before HR, I worked in accounts, data management and office administration, so I'm comfortable with reconciliations, MIS reports and the detail behind a well-run office.</p>
+      <div class="pills">
+        <span>Recruitment</span><span>Onboarding</span><span>EPF and ESI</span><span>Labour Law</span><span>Employee Relations</span><span>HR Audits</span><span>MIS Reporting</span><span>POSH Awareness</span>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><i>R</i><div><strong>Recruitment cycle owner</strong><span>Role briefs, sourcing, interviews, offers and background checks</span></div></div>
+      <div class="fact"><i>C</i><div><strong>Statutory compliance</strong><span>Monthly EPF and ESI returns, registers and audit reviews</span></div></div>
+      <div class="fact"><i>P</i><div><strong>Payroll support</strong><span>Attendance, leave and salary inputs for accurate payroll</span></div></div>
+      <div class="fact"><i>T</i><div><strong>Trainer and advocate</strong><span>POSH and POCSO Train the Trainer certified</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow reveal">Experience</p>
+    <h2 class="h2 reveal">Where I've worked</h2>
+    <p class="lead reveal">Scroll down to follow my career path, from HR compliance to my current role in recruitment and onboarding.</p>
+    <div class="timeline" id="timeline">
+      <div class="fill" id="fill"></div>
+      <article class="job now reveal">
+        <div class="job-top"><div><h3>HR Executive</h3><div class="co">Galatta Media Pvt. Ltd.</div></div><span class="when">April 2023 to Present</span></div>
+        <ul>
+          <li>Manage the full recruitment cycle, from role briefing with department heads to selection.</li>
+          <li>Negotiate salary and employment terms, complete background checks and issue offer letters.</li>
+          <li>Run onboarding, induction and exit formalities for new joiners.</li>
+          <li>Support payroll preparation, attendance tracking and the appraisal process.</li>
+          <li>Act as first point of contact for employee queries and update HR policies in line with labour law.</li>
+          <li>Report hiring metrics and recruitment progress to management.</li>
+        </ul>
+      </article>
+      <article class="job reveal">
+        <div class="job-top"><div><h3>HR Executive</h3><div class="co">Employability Bridge</div></div><span class="when">May 2022 to December 2022</span></div>
+        <ul>
+          <li>Sourced and screened candidates through job portals, social media and employee referrals.</li>
+          <li>Coordinated interviews and feedback between candidates, panels and hiring managers.</li>
+          <li>Handled joining and separation documentation, meeting minutes and annual budgeting support.</li>
+        </ul>
+      </article>
+      <article class="job reveal">
+        <div class="job-top"><div><h3>HR Trainee</h3><div class="co">UCAL Fuel Export Pvt. Ltd.</div></div><span class="when">April 2021 to March 2022</span></div>
+        <ul>
+          <li>Interviewed candidates, completed reference checks and administered offers.</li>
+          <li>Compiled leave and bonus data for monthly payroll and gathered market salary data for the annual pay review.</li>
+          <li>Documented performance and handled termination paperwork and exit interviews.</li>
+        </ul>
+      </article>
+      <article class="job reveal">
+        <div class="job-top"><div><h3>HR Compliance Executive</h3><div class="co">Omega Healthcare Management Services Pvt. Ltd.</div></div><span class="when">September 2017 to April 2021</span></div>
+        <ul>
+          <li>Handled monthly EPF and ESI filings and returns, and maintained statutory registers.</li>
+          <li>Prepared monthly, quarterly and annual compliance and payroll reports for management.</li>
+          <li>Ran periodic internal HR audits to check policy and legal compliance.</li>
+          <li>Issued offer, appointment and confirmation letters and managed joining and exit documentation.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="earlier reveal"><b>Earlier career (2007 to 2017):</b> administrative coordination, accounts and audit assistance, travel operations, back-office processing, data processing and marketing roles across five employers, which built the operational discipline I bring to HR.</div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow reveal">Skills</p>
+    <h2 class="h2 reveal">What I bring to a team</h2>
+    <div class="skill-grid">
+      <div class="skill reveal" data-skill>
+        <h3>HR Operations</h3>
+        <div class="bar"><label>Recruitment and sourcing <em>95%</em></label><div class="track"><div class="fillb" data-w="95"></div></div></div>
+        <div class="bar"><label>Onboarding and offboarding <em>92%</em></label><div class="track"><div class="fillb" data-w="92"></div></div></div>
+        <div class="bar"><label>Offer and salary negotiation <em>88%</em></label><div class="track"><div class="fillb" data-w="88"></div></div></div>
+        <p class="note">Self-assessed levels, based on my day-to-day work.</p>
+      </div>
+      <div class="skill reveal" data-skill>
+        <h3>Compliance and Law</h3>
+        <div class="bar"><label>EPF and ESI filings <em>94%</em></label><div class="track"><div class="fillb" data-w="94"></div></div></div>
+        <div class="bar"><label>Statutory registers and audits <em>90%</em></label><div class="track"><div class="fillb" data-w="90"></div></div></div>
+        <div class="bar"><label>Labour law and POSH awareness <em>86%</em></label><div class="track"><div class="fillb" data-w="86"></div></div></div>
+        <p class="note">Self-assessed levels, based on my day-to-day work.</p>
+      </div>
+      <div class="skill reveal" data-skill>
+        <h3>Tools and Reporting</h3>
+        <div class="bar"><label>Advanced Excel and MIS <em>90%</em></label><div class="track"><div class="fillb" data-w="90"></div></div></div>
+        <div class="bar"><label>Tally ERP 9 and CRM <em>80%</em></label><div class="track"><div class="fillb" data-w="80"></div></div></div>
+        <div class="bar"><label>AI tools for HR and communication <em>85%</em></label><div class="track"><div class="fillb" data-w="85"></div></div></div>
+        <p class="note">Self-assessed levels, based on my day-to-day work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <p class="eyebrow reveal">Certificates</p>
+    <h2 class="h2 reveal">Learning that <em style="color:var(--gold)">keeps me current</em></h2>
+    <p class="lead reveal">Seven certificates from December 2026, covering HR, AI and people-safety training. Hover a card to tilt it.</p>
+    <div class="cert-grid">
+      <div class="cert reveal" data-tilt><div class="ico">P</div><h3>POSH Train the Trainer</h3><p>SkillDeck. Programme completed 17 to 20 December 2026. Certified POSH TTT Expert.</p><div class="meta"><span>No. <b>SD 2100/DEC/WK-5102</b></span></div></div>
+      <div class="cert reveal" data-tilt><div class="ico">P</div><h3>POCSO Train the Trainer</h3><p>SkillDeck. Programme completed 11 to 13 December 2026. Certified POCSO TTT Expert.</p><div class="meta"><span>No. <b>SD 7024/DEC/WK-1199</b></span></div></div>
+      <div class="cert reveal" data-tilt><div class="ico">H</div><h3>HR Management Assessment</h3><p>LearnTube.ai. Issued 30 December 2026.</p><div class="meta"><span>ID <b>DJA-B-1-3369815-0</b></span></div></div>
+      <div class="cert reveal" data-tilt><div class="ico">M</div><h3>Master of Claude</h3><p>Coursiv. 5 hours of training, issued 7 December 2026.</p><div class="meta"><span>ID <b>2MYLIVYH</b></span></div></div>
+      <div class="cert reveal" data-tilt><div class="ico">A</div><h3>AI for HR</h3><p>Coursiv. 1 hour of training, issued 8 December 2026.</p><div class="meta"><span>ID <b>L67ULOQ2</b></span></div></div>
+      <div class="cert reveal" data-tilt><div class="ico">C</div><h3>AI for Consultants</h3><p>Coursiv. 1 hour of training, issued 15 December 2026.</p><div class="meta"><span>ID <b>6TT7ZTGA</b></span></div></div>
+      <div class="cert reveal" data-tilt><div class="ico">M</div><h3>Master of Communicating with AI</h3><p>Coursiv. 2 hours of training, issued 29 December 2026.</p><div class="meta"><span>ID <b>RFMIXXAP</b></span></div></div>
+    </div>
+    <p class="cert-note">Certificate IDs are as printed on each certificate. The Claude certificate was uploaded twice and is listed once.</p>
+  </div>
+</section>
+
+<section id="edu">
+  <div class="wrap">
+    <p class="eyebrow reveal">Education and languages</p>
+    <h2 class="h2 reveal">Foundations</h2>
+    <div class="two">
+      <div class="box reveal">
+        <h3>Education</h3>
+        <div class="item"><strong>MBA, Human Resources</strong><span>August 2012 to November 2015</span></div>
+        <div class="item"><strong>Bachelor of Computer Applications (BCA)</strong><span>September 2008 to June 2011</span></div>
+        <div class="item" style="padding-bottom:0"><strong>Volunteering</strong><span>Tree plantation drive at Mahindra World City, food support for old-age homes, and Kerala flood relief (2018).</span></div>
+      </div>
+      <div class="box reveal">
+        <h3>Languages</h3>
+        <div class="lang">
+          <span>Tamil <b>speak, read, write</b></span>
+          <span>English <b>speak, read, write</b></span>
+          <span>French <b>speak, read, write</b></span>
+          <span>Hindi <b>speak, read</b></span>
+          <span>German <b>read</b></span>
+        </div>
+        <p class="vol" style="margin-top:20px"><b style="color:var(--ink)">Availability:</b> immediate, open to relocation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 class="h2">Let's build a strong team together.</h2>
+      <p class="lead">Based in Chennai, India. Open to immediate joining and relocation.</p>
+      <div class="links">
+        <a href="mailto:harishs2021hr@gmail.com"><i>@</i><div>harishs2021hr@gmail.com<small>Primary email</small></div></a>
+        <a href="mailto:Harishs001humanresources2@gmail.com"><i>@</i><div>Harishs001humanresources2@gmail.com<small>Alternative email</small></div></a>
+        <a href="tel:+917338985148"><i>+</i><div>+91 73389 85148<small>Phone</small></div></a>
+        <a href="https://linkedin.com/in/harish-s-366457258" target="_blank" rel="noopener"><i>in</i><div>linkedin.com/in/harish-s-366457258<small>LinkedIn profile</small></div></a>
+      </div>
+    </div>
+    <form id="cform" class="reveal" onsubmit="return false">
+      <h3>Send a message</h3>
+      <label class="f" for="cname">Your name</label>
+      <input id="cname" name="cname" type="text" autocomplete="name" placeholder="Name of the person writing">
+      <label class="f" for="cemail">Your email</label>
+      <input id="cemail" name="cemail" type="email" autocomplete="email" placeholder="you@company.com">
+      <label class="f" for="cmsg">Message</label>
+      <textarea id="cmsg" name="cmsg" placeholder="Role, company or the opportunity you have in mind"></textarea>
+      <div class="row">
+        <button class="btn dark" type="button" id="prep">Prepare message</button>
+        <button class="btn light" type="button" id="copy">Copy</button>
+      </div>
+      <textarea id="out" class="out" readonly aria-label="Prepared message"></textarea>
+      <p class="copied" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer><b>Harish S</b>, HR Executive. Chennai, India. Built as a personal portfolio.</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* typing role line */
+const roles=['HR Executive','Recruitment Specialist','Onboarding Lead','Compliance Guardian'];
+const roleEl=document.getElementById('role');
+let ri=0,ci=0,del=false;
+(function type(){
+  const w=roles[ri];
+  roleEl.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,90);}
+  else if(!del){del=true;setTimeout(type,1500);}
+  else if(ci>0){ci--;setTimeout(type,45);}
+  else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300);}
+})();
+
+/* hero network canvas */
+(function(){
+  const c=document.getElementById('net'),x=c.getContext('2d');
+  let W,H,pts=[],mouse={x:-999,y:-999};
+  function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    const n=Math.min(70,Math.floor(c.offsetWidth*c.offsetHeight/16000));
+    pts=Array.from({length:n},()=>({x:Math.random()*c.offsetWidth,y:Math.random()*c.offsetHeight,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2+1}));}
+  function draw(){
+    const w=c.offsetWidth,h=c.offsetHeight;x.clearRect(0,0,w,h);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);if(d<140){p.x+=dx/d*1.6;p.y+=dy/d*1.6;}}
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<150){x.strokeStyle='rgba(15,181,166,'+(1-d/150)*.5+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+    for(const p of pts){x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle=p.r>2.4?'#f5b942':'#9ef0e6';x.fill();}
+    requestAnimationFrame(draw);
+  }
+  size();draw();
+  addEventListener('resize',size);
+  c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+  c.parentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;});
+})();
+
+/* hero letters stagger */
+document.querySelectorAll('#name .w').forEach((el,i)=>el.style.animationDelay=(i*0.15)+'s');
+
+/* portrait tilt */
+(function(){
+  const p=document.getElementById('portrait');
+  p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform='rotateY('+x*18+'deg) rotateX('+(-y*18)+'deg)';});
+  p.addEventListener('pointerleave',()=>p.style.transform='');
+})();
+
+/* cursor glow and progress */
+const glow=document.getElementById('glow'),prog=document.getElementById('progress');
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});
+function onScroll(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform='scaleX('+(scrollY/h)+')';
+  const f=document.getElementById('fill'),tl=document.getElementById('timeline');
+  const r=tl.getBoundingClientRect(),mid=innerHeight*.6;
+  const t=Math.min(1,Math.max(0,(mid-r.top)/r.height));
+  f.style.transform='scaleY('+t+')';
+  // active nav link
+  const links=[...document.querySelectorAll('nav a')];
+  for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s){const b=s.getBoundingClientRect();a.classList.toggle('active',b.top<innerHeight*.4&&b.bottom>innerHeight*.4);}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* reveal on view, counters, skill bars */
+const io=new IntersectionObserver(entries=>{
+  for(const en of entries){
+    if(!en.isIntersecting)continue;
+    const el=en.target;el.classList.add('in');
+    el.querySelectorAll?.('[data-count]').forEach(countUp);
+    if(el.matches('[data-skill]'))el.querySelectorAll('.fillb').forEach(b=>b.style.width=b.dataset.w+'%');
+    if(el.matches('[data-count]'))countUp(el);
+    io.unobserve(el);
+  }
+},{threshold:.15});
+document.querySelectorAll('.reveal,[data-skill]').forEach(el=>io.observe(el));
+function countUp(el){
+  if(el.dataset.done)return;el.dataset.done=1;
+  const end=+el.dataset.count,t0=performance.now(),dur=1400;
+  (function step(now){const p=Math.min(1,(now-t0)/dur);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(el.dataset.suffix||'');if(p<1)requestAnimationFrame(step);})(t0);
+}
+/* stat counters: observe the stat tiles, not just the parent */
+const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){countUp(en.target);io2.unobserve(en.target);}}),{threshold:.5});
+document.querySelectorAll('.stat b').forEach(b=>io2.observe(b));
+
+/* certificate tilt */
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+x*14+'deg) rotateX('+(-y*14)+'deg) translateY(-6px)';});
+  card.addEventListener('pointerleave',()=>card.style.transform='');
+});
+
+/* magnetic buttons */
+document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.15)+'px '+((e.clientY-r.top-r.height/2)*.25)+'px';});
+  b.addEventListener('pointerleave',()=>b.style.translate='');
+});
+
+/* contact message builder with copy (no mail submit in sandbox) */
+const v=id=>document.getElementById(id).value.trim();
+document.getElementById('prep').addEventListener('click',()=>{
+  const n=v('cname')||'(name not given)',em=v('cemail')||'(email not given)',m=v('cmsg')||'(no message)';
+  const out=document.getElementById('out');
+  out.value='Hello Harish,\n\n'+m+'\n\nFrom: '+n+'\nReply to: '+em+'\n\nSent via the portfolio contact form.';
+  out.classList.add('show');
+  document.getElementById('status').textContent='Message prepared. Copy it and send it to harishs2021hr@gmail.com.';
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const out=document.getElementById('out');if(!out.classList.contains('show')){document.getElementById('status').textContent='Prepare the message first.';return;}
+  try{await navigator.clipboard.writeText(out.value);document.getElementById('status').textContent='Copied to clipboard.';}
+  catch(e){out.select();document.getElementById('status').textContent='Copy blocked here. The text is selected, so press Ctrl+C.';}
+});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
